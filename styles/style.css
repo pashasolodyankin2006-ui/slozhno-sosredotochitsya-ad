@@ -210,13 +210,14 @@
 
 .gallery__images {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
 }
 
 .gallery__image {
   display: block;
   inline-size: 100%;
-  block-size: 100%;
+  block-size: auto;
   object-fit: cover;
   object-position: center;
 }
@@ -268,6 +269,10 @@
 
   .gallery__images {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gallery__image {
+    block-size: 100%;
   }
 
   .gallery__image_type_sunset,
