@@ -1,13 +1,21 @@
 :root {
-  color-scheme: dark light;
+  color-scheme: dark;
   --font-family: 'IBM Plex mono', monospace;
   --text-color: #f1b2ce;
   --heading-color: #ff0070;
   --accent-color: #ff0070;
+  --accent-text-color: #000028;
   --title-color: #db00ff;
   --background-color: #000028;
   --background-image: url('../images/cover-image-dark.png');
   --section-gap: 50px;
   --page-padding: 10px;
-  --title-size: clamp(7.25rem, 5rem + 9vw, 9.8125rem);
+  --title-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
 }
+
+@media (width >= 1024px) {
+  :root {
+    --title-size: clamp(7.5rem, 0.5625rem + 14.457vw, 9.8125rem);
+  }
+}
+
