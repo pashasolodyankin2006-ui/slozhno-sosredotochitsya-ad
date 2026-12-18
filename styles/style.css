@@ -41,7 +41,6 @@
 .header,
 .footer {
   min-block-size: 668px;
-  block-size: 100vh;
   block-size: 100dvh;
   padding: var(--page-padding);
 }
@@ -131,7 +130,7 @@
 }
 
 .title-decor {
-  color: var(--background-color);
+  color: var(--accent-text-color);
   background-color: var(--accent-color);
 }
 
@@ -231,6 +230,10 @@
     min-block-size: 768px;
   }
 
+  .header__title {
+    margin-inline-start: calc(-1 * var(--page-padding));
+  }
+
   .header__description {
     inline-size: 50%;
   }
@@ -242,6 +245,14 @@
   .content__section_type_explanation,
   .content__section_type_advice {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  .content__section_type_reasons .content__section-title {
+    max-inline-size: calc((100% - 40px) / 3);
+  }
+
+  .gallery {
+    gap: 20px;
   }
 
   .content__cards_type_reasons {
@@ -274,5 +285,4 @@
   .header__theme-menu-list {
     grid-auto-flow: column;
   }
-
 }
