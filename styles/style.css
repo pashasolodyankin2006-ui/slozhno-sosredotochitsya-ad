@@ -1,5 +1,280 @@
-/* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
-
 .page {
-  /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  min-inline-size: 375px;
+  color: var(--text-color);
+  font-family: var(--font-family);
+  font-size: 18px;
+  line-height: 1.3;
+  background-color: var(--background-color);
+  background-image: var(--background-image);
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.decorated-zone {
+  position: relative;
+}
+
+.decorated-zone::before,
+.decorated-zone::after {
+  content: '';
+  position: absolute;
+  inline-size: 25px;
+  block-size: 25px;
+  pointer-events: none;
+}
+
+.decorated-zone::before {
+  inset-block-start: var(--page-padding);
+  inset-inline-end: var(--page-padding);
+  border-block-start: 1px solid var(--accent-color);
+  border-inline-end: 1px solid var(--accent-color);
+}
+
+.decorated-zone::after {
+  inset-block-end: var(--page-padding);
+  inset-inline-start: var(--page-padding);
+  border-block-end: 1px solid var(--accent-color);
+  border-inline-start: 1px solid var(--accent-color);
+}
+
+.header,
+.footer {
+  min-block-size: 668px;
+  block-size: 100vh;
+  block-size: 100dvh;
+  padding: var(--page-padding);
+}
+
+.header {
+  display: grid;
+  grid-template-rows: 1fr min-content 1fr;
+  align-items: center;
+}
+
+.header__theme-menu {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: var(--page-padding);
+  transform: translateY(-50%);
+}
+
+.header__theme-menu-list {
+  display: grid;
+  gap: 10px;
+}
+
+.header__theme-menu-button {
+  border: 1px solid transparent;
+  padding: 1px 13px;
+  color: var(--accent-color);
+  font: inherit;
+  font-size: 18px;
+  line-height: 1.3;
+  text-transform: lowercase;
+  background: transparent;
+  cursor: pointer;
+}
+
+.header__theme-menu-button_active {
+  border-color: currentColor;
+  pointer-events: none;
+}
+
+.header__theme-menu-button:hover {
+  border-color: color-mix(in srgb, currentColor 50%, transparent);
+}
+
+.header__theme-menu-button:focus-visible {
+  border-block-end-color: currentColor;
+  outline: none;
+}
+
+.header__rec {
+  position: absolute;
+  inset-block-start: var(--page-padding);
+  inset-inline-end: calc(var(--page-padding) + 10px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent-color);
+}
+
+.header__rec::after {
+  content: '';
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 4px 2px currentColor;
+}
+
+.header__title,
+.footer__title {
+  color: var(--title-color);
+  font-size: var(--title-size);
+  font-weight: bold;
+  line-height: 0.83;
+  text-shadow: 4px 4px 0 var(--accent-color);
+}
+
+.header__title {
+  grid-row: 2;
+}
+
+.header__description {
+  grid-row: 3;
+  align-self: center;
+  justify-self: end;
+  inline-size: min(100%, 364px);
+  font-weight: bold;
+}
+
+.title-decor {
+  color: var(--background-color);
+  background-color: var(--accent-color);
+}
+
+.content {
+  display: grid;
+  gap: var(--section-gap);
+  padding: 40px var(--page-padding);
+}
+
+.content__section {
+  display: grid;
+  gap: 20px;
+}
+
+.content__section-title {
+  color: var(--heading-color);
+  font-size: inherit;
+  font-weight: bold;
+}
+
+.content__cards,
+.content__card,
+.content__card-list {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+}
+
+.content__card {
+  gap: 10px;
+}
+
+.content__card-title,
+.content__card-subtitle {
+  font-size: inherit;
+  font-weight: bold;
+}
+
+.content__card-subtitle {
+  font-weight: normal;
+}
+
+.content__card-text {
+  overflow-wrap: break-word;
+}
+
+.content__link {
+  text-decoration: none;
+  text-shadow: 2px 2px 0 var(--accent-color);
+}
+
+.content__link:hover {
+  border-block-end: 1px solid currentColor;
+}
+
+.content__link:focus {
+  outline: none;
+}
+
+.content__link:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 1px;
+}
+
+.gallery {
+  display: grid;
+  gap: 10px;
+}
+
+.gallery__images {
+  display: grid;
+  gap: 10px;
+}
+
+.gallery__image {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.footer {
+  display: grid;
+  place-items: center;
+}
+
+@media (width >= 768px) {
+  .page {
+    --page-padding: 20px;
+    --section-gap: 80px;
+  }
+
+  .header,
+  .footer {
+    min-block-size: 768px;
+  }
+
+  .header__description {
+    inline-size: 50%;
+  }
+
+  .content {
+    padding-block: 60px;
+  }
+
+  .content__section_type_explanation,
+  .content__section_type_advice {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .content__cards_type_reasons {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gallery__images {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gallery__image_type_sunset,
+  .gallery__image_type_street {
+    grid-column: span 2;
+  }
+
+  .gallery__image_type_ice-cream,
+  .gallery__image_type_tape {
+    grid-row: span 2;
+  }
+}
+
+@media (width >= 1024px) {
+  .header__theme-menu {
+    inset-block-start: var(--page-padding);
+    inset-inline-start: 50%;
+    inset-inline-end: auto;
+    transform: translateX(-50%);
+  }
+
+  .header__theme-menu-list {
+    grid-auto-flow: column;
+  }
+
+  .content__cards_type_reasons {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
