@@ -27,15 +27,15 @@
 .decorated-zone::before {
   inset-block-start: var(--page-padding);
   inset-inline-end: var(--page-padding);
-  border-block-start: 1px solid var(--accent-color);
-  border-inline-end: 1px solid var(--accent-color);
+  border-block-start: 1px solid var(--heading-color);
+  border-inline-end: 1px solid var(--heading-color);
 }
 
 .decorated-zone::after {
   inset-block-end: var(--page-padding);
   inset-inline-start: var(--page-padding);
-  border-block-end: 1px solid var(--accent-color);
-  border-inline-start: 1px solid var(--accent-color);
+  border-block-end: 1px solid var(--heading-color);
+  border-inline-start: 1px solid var(--heading-color);
 }
 
 .header,
@@ -65,7 +65,7 @@
 .header__theme-menu-button {
   border: 1px solid transparent;
   padding: 1px 13px;
-  color: var(--accent-color);
+  color: var(--heading-color);
   font: inherit;
   font-size: 18px;
   line-height: 1.3;
